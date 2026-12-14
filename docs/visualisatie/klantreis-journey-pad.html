@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klantreis als pad</title>
+<style>
+  @font-face { font-family: "Sansation"; src: url("fonts/Sansation-Light.woff") format("woff"); font-weight: 300; }
+  @font-face { font-family: "Sansation"; src: url("fonts/Sansation-Regular.woff") format("woff"); font-weight: 400; }
+  @font-face { font-family: "Sansation"; src: url("fonts/Sansation-Bold.woff") format("woff"); font-weight: 700; }
+
+  :root { color-scheme: light; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #f3f4ef;
+    font-family: "Sansation", Verdana, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .slide {
+    position: relative;
+    width: 1600px;
+    height: 900px;
+    background: #ffffff;
+    flex-shrink: 0;
+    transform-origin: center center;
+    overflow: hidden;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: -180px; right: -180px;
+    width: 640px; height: 640px;
+    background: radial-gradient(circle, rgba(191,255,63,0.16) 0%, transparent 62%);
+  }
+  .slide svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visible; }
+  .logo { position: absolute; top: 50px; right: 100px; width: 180px; }
+  .lbl { font-family: "Sansation", Verdana, sans-serif; fill: #044318; font-size: 25px; font-weight: 400; }
+  .lbl-title { font-family: "Sansation", Verdana, sans-serif; fill: #044318; font-size: 44px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="slide" id="slide">
+
+  <img class="logo" src="DiPLogoLarge-GreenOrange.svg" alt="Digital Power">
+
+  <svg id="journey" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+
+</div>
+
+<script>
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.getElementById("journey");
+    var G800 = "#044318", O500 = "#ff8a00";
+
+    // Golflijn: y(x) met toppen en dalen op de touchpoints
+    var X0 = 147.5, PERIOD = 330, AMP = 150, MID = 480;
+    function yAt(x) { return MID + AMP * Math.sin(2 * Math.PI * (x - X0) / PERIOD); }
+
+    function el(name, attrs, parent) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      (parent || svg).appendChild(e);
+      return e;
+    }
+    function text(str, x, y, cls, anchor) {
+      var t = el("text", { x: x, y: y, "class": cls, "text-anchor": anchor || "middle" });
+      t.textContent = str;
+      return t;
+    }
+
+    // Verloop: de lijn loopt van buiten het beeld naar buiten het beeld, zodat de reis doorloopt
+    var defs = el("defs", {});
+    var grad = el("linearGradient", { id: "fade", x1: "0", y1: "0", x2: "1600", y2: "0", gradientUnits: "userSpaceOnUse" }, defs);
+    el("stop", { offset: "0", "stop-color": G800, "stop-opacity": "0" }, grad);
+    el("stop", { offset: "0.14", "stop-color": G800, "stop-opacity": "1" }, grad);
+    el("stop", { offset: "0.86", "stop-color": G800, "stop-opacity": "1" }, grad);
+    el("stop", { offset: "1", "stop-color": G800, "stop-opacity": "0" }, grad);
+
+    var d = "";
+    for (var x = -100; x <= 1700; x += 4) {
+      d += (x === -100 ? "M" : "L") + x + " " + yAt(x).toFixed(1) + " ";
+    }
+    el("path", { d: d, fill: "none", stroke: "url(#fade)", "stroke-width": 12, "stroke-linecap": "round", "stroke-linejoin": "round" });
+
+    el("text", { x: 120, y: 150, "class": "lbl-title" }).textContent = "Klantreis";
+
+    // Touchpoints: x-posities, de namen en of de stop boven of onder de lijn ligt
+    var stops = [
+      { name: "Online advertentie",  x: 230,  above: false, icon: "sf-target-goal.svg" },
+      { name: "Landingspagina",      x: 395,  above: true,  icon: "sf-worldwideweb-analytics.svg" },
+      { name: "Uitlegpagina",        x: 560,  above: false, icon: "sf-lightbulb-didyouknow.svg" },
+      { name: "Conversiepagina",     x: 725,  above: true,  funnel: true },
+      { name: "Bevestigingsmail",    x: 890,  above: false, icon: "sf-document-check.svg" },
+      { name: "Mijn omgeving",       x: 1055, above: true,  icon: "sf-persona.svg" },
+      { name: "Telefoongesprek",     x: 1220, above: false, icon: "sf-persona-speech.svg" },
+      { name: "Nieuwsbrief",         x: 1385, above: true,  icon: "sf-puzzlepieces-document.svg" }
+    ];
+
+    stops.forEach(function (s) {
+      var y = yAt(s.x);
+      if (s.funnel) {
+        // Converter pagina: het bolletje wordt een funnel, zo zit de funnel in de touchpoint
+        el("circle", { cx: s.x, cy: y, r: 58, fill: "#ffffff", stroke: G800, "stroke-width": 6 });
+        var widths = [80, 62, 44, 26];
+        var bh = 14, gap = 5;
+        var top = y - (4 * bh + 3 * gap) / 2;
+        widths.forEach(function (w, i) {
+          el("rect", {
+            x: s.x - w / 2, y: top + i * (bh + gap), width: w, height: bh, rx: bh / 2,
+            fill: i === 3 ? O500 : G800
+          });
+        });
+        text(s.name, s.x, y - 78, "lbl");
+      } else {
+        el("circle", { cx: s.x, cy: y, r: 34, fill: "#ffffff", stroke: G800, "stroke-width": 6 });
+        el("image", { href: "icons/" + s.icon, x: s.x - 20, y: y - 20, width: 40, height: 40 });
+        if (s.above) text(s.name, s.x, y - 54, "lbl");
+        else text(s.name, s.x, y + 88, "lbl");
+      }
+    });
+  })();
+
+  (function () {
+    var slide = document.getElementById("slide");
+    function fit() {
+      var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+      slide.style.transform = "scale(" + s + ")";
+    }
+    window.addEventListener("resize", fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

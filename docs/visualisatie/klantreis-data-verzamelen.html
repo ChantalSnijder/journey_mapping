@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stap 1: data verzamelen in twee sporen</title>
+<style>
+  @font-face { font-family: "Sansation"; src: url("fonts/Sansation-Light.woff") format("woff"); font-weight: 300; }
+  @font-face { font-family: "Sansation"; src: url("fonts/Sansation-Regular.woff") format("woff"); font-weight: 400; }
+  @font-face { font-family: "Sansation"; src: url("fonts/Sansation-Bold.woff") format("woff"); font-weight: 700; }
+
+  :root { color-scheme: light; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #f3f4ef;
+    font-family: "Sansation", Verdana, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .slide {
+    position: relative;
+    width: 1600px;
+    height: 900px;
+    background: #ffffff;
+    flex-shrink: 0;
+    transform-origin: center center;
+    overflow: hidden;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: -180px; right: -180px;
+    width: 640px; height: 640px;
+    background: radial-gradient(circle, rgba(191,255,63,0.16) 0%, transparent 62%);
+  }
+  .slide svg { position: absolute; inset: 0; width: 1600px; height: 900px; }
+  .logo { position: absolute; top: 50px; right: 100px; width: 180px; }
+  .f  { font-family: "Sansation", Verdana, sans-serif; }
+  .t-title { fill: #044318; font-size: 44px; font-weight: 700; }
+  .t-lane  { fill: #044318; font-size: 28px; font-weight: 700; }
+  .t-over  { fill: #044318; font-size: 19px; font-weight: 400; }
+  .t-num   { fill: #ffffff; font-size: 20px; font-weight: 700; }
+  .t-pill  { fill: #044318; font-size: 24px; font-weight: 400; }
+  .t-jdm   { fill: #11271a; font-size: 24px; font-weight: 700; }
+  .t-end   { fill: #ffffff; font-size: 24px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="slide" id="slide">
+
+  <img class="logo" src="DiPLogoLarge-GreenOrange.svg" alt="Digital Power">
+
+  <svg viewBox="0 0 1600 900" aria-hidden="true">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="#044318"/>
+      </marker>
+    </defs>
+
+    <text x="120" y="130" class="f t-title">Stap 1: data verzamelen in twee sporen</text>
+
+    <!-- Overzicht van de werkwijze, klein -->
+    <g id="overview"></g>
+
+    <!-- Verbinding van stap 1 naar de uitwerking -->
+    <line x1="400" y1="330" x2="400" y2="384" stroke="#044318" stroke-width="3"/>
+    <polygon points="390,382 410,382 400,398" fill="#044318"/>
+
+    <!-- Zone van stap 1 -->
+    <rect x="100" y="404" width="1400" height="440" rx="36" fill="#f3f4ef"/>
+
+    <!-- Spoor 1: handmatig -->
+    <text x="140" y="470" class="f t-lane">Handmatig</text>
+    <rect x="140" y="490" width="370" height="70" rx="35" fill="#ffffff" stroke="#044318" stroke-width="3"/>
+    <text x="325" y="525" class="f t-pill" text-anchor="middle" dominant-baseline="middle">Analyseer bestaande data</text>
+    <path d="M524 515 L536 525 L524 535" fill="none" stroke="#044318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="550" y="490" width="370" height="70" rx="35" fill="#ffffff" stroke="#044318" stroke-width="3"/>
+    <text x="735" y="525" class="f t-pill" text-anchor="middle" dominant-baseline="middle">Koppel databronnen handmatig</text>
+    <path d="M920 525 C 980 525, 980 620, 1040 620" fill="none" stroke="#044318" stroke-width="3"/>
+
+    <line x1="140" y1="612" x2="1440" y2="612" stroke="#dcdfd5" stroke-width="2" stroke-dasharray="10 10"/>
+
+    <!-- Spoor 2: journey data model -->
+    <text x="140" y="660" class="f t-lane">Journey data model</text>
+    <rect x="140" y="680" width="370" height="70" rx="35" fill="#ff8a00"/>
+    <text x="325" y="715" class="f t-jdm" text-anchor="middle" dominant-baseline="middle">Bronnen koppelen in het model</text>
+    <path d="M524 705 L536 715 L524 725" fill="none" stroke="#044318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="550" y="680" width="370" height="70" rx="35" fill="#ff8a00"/>
+    <text x="735" y="715" class="f t-jdm" text-anchor="middle" dominant-baseline="middle">Events groeperen per journey</text>
+    <path d="M920 715 C 980 715, 980 620, 1040 620" fill="none" stroke="#044318" stroke-width="3"/>
+
+    <!-- Samenkomst: de workshop -->
+    <rect x="1040" y="555" width="400" height="130" rx="36" fill="#044318"/>
+    <text x="1240" y="600" class="f t-end" text-anchor="middle" dominant-baseline="middle">Workshop:</text>
+    <text x="1240" y="632" class="f t-end" text-anchor="middle" dominant-baseline="middle">concept customer journey</text>
+  </svg>
+
+</div>
+
+<script>
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.querySelector("#slide svg");
+    var overview = document.getElementById("overview");
+    var G800 = "#044318", O500 = "#ff8a00";
+
+    function el(name, attrs, parent) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      (parent || overview).appendChild(e);
+      return e;
+    }
+
+    // Het overzicht: de zeven activiteiten van de werkwijze, stap 1 is gemarkeerd
+    var acts = [
+      { n: 0, lines: ["De basis", "leggen"] },
+      { n: 1, lines: ["Bestaande data", "bekijken"], hi: true },
+      { n: 2, lines: ["Voer onderzoek", "uit"] },
+      { n: 3, lines: ["Verbind", "de punten"] },
+      { n: 4, lines: ["Definieer", "kansen"] },
+      { n: 5, lines: ["Ideeën", "genereren"] },
+      { n: 6, lines: ["Ideeën", "uitwerken"] }
+    ];
+
+    acts.forEach(function (a, i) {
+      var x = 120 + i * 195, w = 170, y = 180, h = 150, cx = x + w / 2;
+      el("rect", {
+        x: x, y: y, width: w, height: h, rx: 28,
+        fill: a.hi ? "#ffffff" : "#f3f4ef",
+        stroke: a.hi ? O500 : "#e6ebe4",
+        "stroke-width": a.hi ? 4 : 2
+      });
+      el("circle", { cx: cx, cy: y + 36, r: 20, fill: a.hi ? O500 : G800 });
+      el("text", {
+        x: cx, y: y + 37, "class": "f t-num", "text-anchor": "middle", "dominant-baseline": "middle"
+      }, overview).textContent = String(a.n);
+      a.lines.forEach(function (ln, j) {
+        el("text", {
+          x: cx, y: y + 84 + j * 26, "class": "f t-over", "text-anchor": "middle"
+        }).textContent = ln;
+      });
+    });
+  })();
+
+  (function () {
+    var slide = document.getElementById("slide");
+    function fit() {
+      var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+      slide.style.transform = "scale(" + s + ")";
+    }
+    window.addEventListener("resize", fit);
+    fit();
+  })();
+</script>
+</body>
+</html>
