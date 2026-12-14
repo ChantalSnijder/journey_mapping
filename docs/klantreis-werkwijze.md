@@ -43,6 +43,18 @@ Les: een feature die op zichzelf goed werkt (2FA), breekt de reis doordat de sta
 
 > Dit is een klantvoorbeeld. De klantnaam is bewust weggelaten.
 
+### 2.5 Waarom klantreisdata nodig is, ook voor één feature of kanaal
+
+Als je alleen verantwoordelijk bent voor een feature, touchpoint of kanaal, is klantreisdata toch nodig. Klanten ervaren de organisatie niet in afdelingen. Waardevolle feedback over een feature wordt ook niet altijd binnen die feature gegeven.
+
+Een klant kan een probleem benoemen:
+- Tijdens een gesprek met de klantenservice.
+- In een enquête na een andere interactie.
+- In een klacht per e-mail.
+- Tijdens een bezoek aan een winkel.
+
+Om écht te begrijpen hoe een feature presteert, moet je weten welke rol die speelt binnen de volledige klantreis.
+
 ## 3. Het inzicht: features falen in de context van de reis
 
 Een feature faalt niet op zichzelf, maar in de context van de klantreis. Daarom moet de organisatie de omslag maken van:
