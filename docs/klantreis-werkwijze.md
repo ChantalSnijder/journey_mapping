@@ -187,23 +187,86 @@ De bijlage (dia 26) toont het framework met de labels Create, Build, Form, Enlis
 
 **Aansluiting op de aanpak:** in de case startte het team handmatig met de werkwijze en bouwde het daarna het journey data model op. Dat past bij het advies uit sectie 2 en de visual over twee sporen: eerst handmatig het team en de werkwijze embedden, parallel het JDM opstarten, en daarna versnellen.
 
-## 12. Open vragen (nog onduidelijk)
+## 12. Vragen en antwoorden
 
-Deze punten moeten we bespreken voordat we de werkwijze als klantinspiratie gebruiken:
+De openstaande vragen zijn beantwoord. Hieronder staan de antwoorden zoals ze in de werkwijze zijn verwerkt.
 
 1. **Klantvoorbeeld:** de klant heeft akkoord gegeven. De naam is weggelaten en het voorbeeld heet "klantvoorbeeld".
-2. **Rollen en eigenaarschap:** welke rollen zijn nodig (product owner, CX-analist, data engineer, journey owner)? Nu staat er alleen "eigenaarschap voor alle contactpunten".
+   - *Antwoord:* de klant noemen we alleen in voice-overs, niet in documentatie.
+2. **Rollen en eigenaarschap:** welke rollen zijn nodig (product owner, CX-analist, data engineer, journey owner)?
+   - *Antwoord:* rollen en eigenaarschap verschillen per organisatie. Elke organisatie geeft rollen andere namen.
 3. **Doorlooptijd en inzet:** hoe lang duren de zeven activiteiten, en hoeveel mensen en uren zijn nodig per fase?
+   - *Antwoord:* in de bijlage met voorbeeldroadmaps is elke kolom een week. In het voorbeeld duren de activiteiten 0 t/m 5 ongeveer acht weken tot de high-impact opportunities. Daarna volgt de cyclus brainstorm, design, develop, AB-test, analyse en take action, tot de waarde er is, ongeveer tien weken later. In de micro-journey-roadmap duurt de discovery ongeveer drie maanden, en de CRO-oplossing daarna ongeveer drie maanden. Daarna volgt continu verbeteren.
+   - De duur hangt sterk af van de scope, de organisatie, de data governance en het aantal stakeholders.
 4. **Welke data is minimaal nodig?** Welke events en identifiers moeten in het JDM om te kunnen starten?
+   - *Antwoord:* dat hangt af van de scope. Voor digitale journeys is ons advies minimaal web- en app-gedragsdata, plus minimaal één kwalitatieve bron zoals telefoongesprekken of surveydata, om het waarom te begrijpen.
 5. **Identity in de praktijk:** hoe wordt dezelfde klant herkend over kanalen heen (login, e-mail, telefoonnummer)? Wat gebeurt er bij anonieme bezoekers?
-6. **Meetbare doelen:** welke KPI's horen bij de reis (afrondingspercentage, cost per contact, herhaalcontactratio, CSAT) en welke guardrail-metrics voorkomen dat het ene onderdeel ten koste van het geheel gaat?
-7. **Causaliteit:** hoe toetsen we een verbetering? Experimenten, holdouts of een andere aanpak?
+   - *Antwoord:* anonieme bezoekers kunnen vaak niet worden meegenomen, tenzij we via cookies ten minste online surveys kunnen koppelen. Een andere mogelijkheid is dynamische telefoonnummers op de website of in de app. Zo kan een anoniem online bezoek aan een telefoontje worden gekoppeld.
+6. **Meetbare doelen:** welke KPI's horen bij de reis, en welke guardrail-metrics voorkomen dat het ene onderdeel ten koste van het geheel gaat?
+   - *Antwoord:* dit bepalen we per klant, op basis van de organisatiedoelstellingen, de strategie en de KPI's.
+7. **Causaliteit:** hoe toetsen we een verbetering?
+   - *Antwoord:* waar mogelijk verbeteringen A/B-testen, zodat het effect in kaart is.
 8. **Persoonsgegevens:** welke gegevens gebruiken we in het JDM, en op basis van welke grondslag of consent?
+   - *Antwoord:* we gebruiken ID's, vaak op huishoudniveau vanwege de doelstellingen van de organisatie. Binnen het JDM zijn de ID's niet herleidbaar tot een persoon.
 9. **Verschil met bestaande methodes:** hoe verhoudt deze werkwijze zich tot andere journey mapping-aanpakken die de klant al gebruikt?
+   - *Antwoord:* dit is onze journey map-aanpak. CX-bureaus gebruiken vaak alleen kwalitatieve data. Wij combineren kwantitatief en kwalitatief. We mappen geen happy flow, dus niet hoe we denken dat de reis verloopt, maar we meten hoe de reis daadwerkelijk verloopt.
 10. **Startpunt:** voor welke klant of welke reis starten we als eerste pilot?
+    - *Antwoord:* dat hangt per klant af, op basis van de prioriteit van de klant.
 11. **Casegegevens:** de praktijkcase in sectie 11 noemt de klant niet bij naam. De tools (TheyDo, Airtable) en het percentage van de developmentcapaciteit (20%) zijn opgenomen met akkoord van de klant.
+    - *Antwoord:* akkoord, bevestigd.
 
-## 13. Bronnen
+## 13. Mapping levels: welk type journey map kies je?
+
+Bij de scopebepaling moet je kiezen welk mapping-level je gebruikt. Het bepaalt het detailniveau en de focus van de analyse. Er zijn drie levels.
+
+| | Experience map | Customer journey map | Service blueprint |
+|---|---|---|---|
+| Focus | Mens, breed: algemeen menselijk gedrag | Klant of persona, en de interactie met een product of dienst | Organisatie en medewerker, gekoppeld aan één specifieke dienst |
+| Scope | Brede end-to-end ervaring, niet gebonden aan een product of dienst | De volledige reis, ongeacht de scope van afzonderlijke silo's | Relaties tussen servicecomponenten (mensen, middelen, processen), gekoppeld aan touchpoints uit de reis |
+| Gebruik | Vooraf, voor een breder begrip van de ervaring | De standaard voor de klantreis-werkwijze | Vaak na de customer journey map, als aanvulling |
+| Laat zien | Onvervulde behoeften | Gedachten, emoties, behoeften, pijnpunten en problematische touchpoints | Zwaktes en kansen voor de organisatie, verantwoordelijkheid per silo, samenwerking tussen afdelingen |
+| Laat weg | Product- en serviceprocessen | Procesdetails; één map per persona | Klantdetails |
+
+**Opbouw van de rijen:** de customer journey map (dia 74) werkt met fases, emoties, acties en gedachten van de klant. De service blueprint (dia 74) heeft daarnaast tijd en bewijs, en lagen voor customer actions, frontstage, backstage en support processes.
+
+**Advies voor de scopebepaling:**
+- **Experience map:** als we het gedrag van de doelgroep nog niet kennen, of als er geen product of dienst in het spel is.
+- **Customer journey map:** de standaard voor deze werkwijze, met het JDM als databasis. Dit sluit aan op de activiteiten inzichten plotten en gains & pains.
+- **Service blueprint:** als de oorzaak van een pijnpunt achter de schermen ligt (backstage of support processes), of als meerdere afdelingen verantwoordelijk zijn en die verantwoordelijkheid niet helder is.
+
+Bij meerdere persona's maak je per persona een eigen customer journey map.
+
+## 14. Bijlage 1: touchpoints rond één klant
+
+![Touchpoints rond één klant](visualisatie/bijlagen/bijlage-1-touchpoints-rond-klant.png)
+
+Het journey data model verzamelt gebeurtenissen van alle touchpoints rond één klant. In de bijlage zijn dat: logistiek, callcenter, webgedrag, appgedrag, chat, e-mails en brieven, winkelbezoeken en back-office tickets. Elk touchpoint levert events aan dezelfde klant, die in het model samenkomen tot één reis.
+
+Het schematische voorbeeld van de kern met de touchpoints staat in `visualisatie/jdm-hub.png`.
+
+## 15. Voorbeeld: het journey data model en vragen aan de LLM
+
+**Opbouw van een event.** Elke gebeurtenis in het model heeft een vast format, zodat alle bronnen op dezelfde manier worden gelezen. De velden zijn:
+
+| Veld | Betekenis |
+|---|---|
+| `journey_id` | De reis waar het event bij hoort |
+| `klant-ID` | Een ID, geen persoon; vaak op huishoudniveau |
+| `activity_seq` | De volgorde van de events in de reis |
+| `type_contact` | Het kanaal: web, app, call, chat, e-mail, winkel of back-office |
+| `sub_event_type` | Het specifieke event, zoals "login mislukt" of "ticket gesloten" |
+| `starttijd` en `eindtijd` | Wanneer het event begon en eindigde |
+| `kosten` | De kosten van het contact, waar bekend |
+
+De voorbeeldtabel uit de bijlage gebruiken we alleen als voorbeeld van de structuur. Er zijn geen klantgegevens of klantnummers uit die tabel overgenomen.
+
+**Een fictieve reis.** In `visualisatie/jdm-reis-voorbeeld.png` staat één reis over zeven kanalen en vier dagen. Het model zet de gebeurtenissen op een tijdlijn en verbindt ze tot één reis. De oranje punten zijn het punt waar de reis breekt: een mislukte login in de app, gevolgd door een belcontact met acht minuten wachttijd.
+
+**Een vraag aan de LLM.** In `visualisatie/llm-vraag.png` stelt een medewerker de vraag waarom klanten afhaken bij het verhuizen. Het antwoord komt uit meerdere bronnen: web, app, call en e-mail. Dat is het verschil met een LLM zonder JDM. Die zou alleen losse datapunten zien en kan niet zeggen waarom de reis breekt.
+
+Alle voorbeelden zijn fictief.
+
+## 16. Bronnen
 
 Slides uit de presentatie "De klantreis als basis voor datagedreven optimalisatie":
 - Slide 9: Het probleem met feature-first denken.
@@ -216,3 +279,9 @@ Slides uit de presentatie "De klantreis als basis voor datagedreven optimalisati
 - Slide 49: Waarom een JDM de echte waarde van AI ontsluit.
 - Slide 26: Hoe integreren we IDO in de manier van werken? (framework met acht stappen, gebaseerd op het Dr. Kotter framework).
 - Casetekst: integratie van de klantreis-werkwijze bij een klant, de acht Kotter-stappen (sectie 11).
+- Dia 74: Choose mapping level (Experience map, Customer journey map, Service blueprint).
+- Dia 75: Mapping levels compared.
+- Bijlagen roadmaps: activiteiten 0 t/m 6 per week (Gantt-overzicht), en de micro-journey-roadmap per team.
+- Bijlage IDO-dia: Insight-driven optimisation, HOW (activiteiten 0 t/m 6 en high-impact opportunities).
+- Bijlage 1: touchpoints rond één klant (sectie 14).
+- Bijlage 2: voorbeeldtabel met events per klant. Alleen de veldstructuur is gebruikt (sectie 15).
